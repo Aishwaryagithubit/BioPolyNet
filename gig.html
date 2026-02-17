@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stress Sentinel Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; font-family: 'Inter', sans-serif; }
+  body { background: #f5f7fa; color: #333; }
+  header { background: #4f46e5; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 1.5rem; }
+  .dashboard { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; padding: 2rem; }
+  .card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+  .card h2 { font-size: 1.2rem; margin-bottom: 1rem; }
+  .risk-index { display: flex; align-items: center; justify-content: space-around; }
+  .risk-circle { width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(#ef4444 0% 70%, #facc15 70% 90%, #22c55e 90% 100%); display: flex; align-items: center; justify-content: center; color:white; font-weight:700; font-size:1.5rem; }
+  canvas { width: 100% !important; height: 200px !important; }
+  .voice-assistant { display: flex; flex-direction: column; gap: 1rem; }
+  .voice-assistant button { padding: 0.5rem 1rem; border: none; border-radius: 8px; background: #4f46e5; color:white; cursor:pointer; }
+  .micro-breaks, .safe-streak, .earnings-impact, .weekly-summary { margin-top: 1rem; }
+  .heatmap-placeholder { background: #e0e7ff; border-radius: 12px; height: 200px; display: flex; align-items: center; justify-content: center; color:#4f46e5; font-weight:600; font-size:1.2rem; }
+  .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Stress Sentinel Dashboard</h1>
+  <div>Welcome, Alex</div>
+</header>
+
+<div class="dashboard">
+
+  <!-- Left Side: Worker-focused dashboard -->
+  <div class="worker-dashboard">
+
+    <!-- Risk Index -->
+    <div class="card">
+      <h2>Today's Personal Risk Index</h2>
+      <div class="risk-index">
+        <div class="risk-circle" id="riskCircle">70%</div>
+      </div>
+    </div>
+
+    <!-- Fatigue & Sleep Graph -->
+    <div class="card">
+      <h2>Fatigue & Sleep Trends (Past 7 Days)</h2>
+      <canvas id="sleepChart"></canvas>
+    </div>
+
+    <!-- Voice Assistant -->
+    <div class="card voice-assistant">
+      <h2>Voice Assistant</h2>
+      <p>Morning Check-In: Your predicted fatigue is <strong>Moderate</strong></p>
+      <button onclick="voiceCommand('microBreak')">Take Suggested Micro-Break</button>
+      <button onclick="voiceCommand('summary')">End-of-Day Summary</button>
+    </div>
+
+    <!-- Micro-Break Recommendations -->
+    <div class="card micro-breaks">
+      <h2>Today's Micro-Breaks</h2>
+      <ul>
+        <li>10:30 AM - 10 min rest</li>
+        <li>1:30 PM - 15 min rest</li>
+        <li>5:00 PM - 10 min stretch</li>
+      </ul>
+    </div>
+
+    <!-- Safe Streak / Gamification -->
+    <div class="card safe-streak">
+      <h2>Safe Streak</h2>
+      <p>🔥 5-day streak maintained! Earned 50 points</p>
+    </div>
+
+    <!-- Predicted Earnings Impact -->
+    <div class="card earnings-impact">
+      <h2>Predicted Earnings Impact</h2>
+      <p>Fatigue & missed breaks may reduce income by <strong>$12 today</strong></p>
+    </div>
+
+    <!-- Weekly Summary -->
+    <div class="card weekly-summary">
+      <h2>Weekly Summary</h2>
+      <canvas id="weeklyChart"></canvas>
+    </div>
+
+  </div>
+
+  <!-- Right Side: Institutional / Heatmap -->
+  <div class="institution-dashboard">
+
+    <!-- Heatmap -->
+    <div class="card heatmap-placeholder">
+      At-Risk Worker Heatmap
+    </div>
+
+  </div>
+</div>
+
+<!-- Scripts for Charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Sleep / Fatigue Chart
+  const sleepCtx = document.getElementById('sleepChart').getContext('2d');
+  new Chart(sleepCtx, {
+    type: 'line',
+    data: {
+      labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+      datasets: [
+        { label: 'Sleep Hours', data: [6,5,7,6,5,7,6], borderColor:'#4f46e5', backgroundColor:'rgba(79,70,229,0.2)', fill:true },
+        { label: 'Fatigue Index', data: [70,75,60,65,80,60,70], borderColor:'#ef4444', backgroundColor:'rgba(239,68,68,0.2)', fill:true }
+      ]
+    },
+    options: { responsive:true, maintainAspectRatio:false }
+  });
+
+  // Weekly Summary Chart
+  const weeklyCtx = document.getElementById('weeklyChart').getContext('2d');
+  new Chart(weeklyCtx, {
+    type: 'bar',
+    data: {
+      labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+      datasets: [
+        { label: 'Safe Streak Points', data:[10,10,10,10,10,10,0], backgroundColor:'#22c55e' },
+        { label: 'Missed Breaks', data:[1,0,2,0,1,0,3], backgroundColor:'#f59e0b' }
+      ]
+    },
+    options: { responsive:true, maintainAspectRatio:false }
+  });
+
+  // Voice Assistant Dummy Function
+  function voiceCommand(action) {
+    if(action==='microBreak') {
+      alert("Micro-break started! Relax for 10 minutes.");
+    } else if(action==='summary') {
+      alert("End-of-day summary: 70% risk, 5 safe streak days, estimated $12 preserved.");
+    }
+  }
+</script>
+
+</body>
+</html>

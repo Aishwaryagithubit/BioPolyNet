@@ -1,0 +1,258 @@
+<!--Water Pollution-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BioPolyNet – Bio-Inspired Plastic Alternatives</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+
+  <!-- ====== STYLE ====== -->
+  <style>
+    :root {
+      --green: #1b7f5c;
+      --dark: #1f2933;
+      --light: #f5f7fa;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--light);
+      color: var(--dark);
+    }
+
+    header {
+      background: var(--green);
+      color: white;
+      padding: 24px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    header p {
+      opacity: 0.9;
+      margin-top: 6px;
+    }
+
+    main {
+      padding: 24px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 20px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+
+    label {
+      font-size: 14px;
+      margin-top: 12px;
+      display: block;
+    }
+
+    select, input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      font-size: 14px;
+    }
+
+    button {
+      background: var(--green);
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .result {
+      margin-top: 14px;
+      background: #f0fdf4;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .metric {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--green);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>BioPolyNet</h1>
+  <p>Research & Deployment Platform for Bio-Inspired Plastic Alternatives</p>
+</header>
+
+<main>
+
+  <div class="grid">
+
+    <!-- ===== Research Workspace ===== -->
+    <div class="card">
+      <h2>🔬 Research Workspace</h2>
+
+      <label>Algae Strain</label>
+      <select id="algae">
+        <option value="1">Chlorella vulgaris</option>
+        <option value="2">Nannochloropsis</option>
+        <option value="3">Spirulina</option>
+      </select>
+
+      <label>Microbial System</label>
+      <select id="microbe">
+        <option value="1">Cupriavidus necator</option>
+        <option value="2">Engineered E. coli</option>
+        <option value="3">Mixed microbial culture</option>
+      </select>
+
+      <button onclick="predictPolymer()">Run Material Prediction</button>
+
+      <div id="prediction" class="result" style="display:none;"></div>
+    </div>
+
+    <!-- ===== Biodegradation Verification ===== -->
+    <div class="card">
+      <h2>🧪 Biodegradation Verification</h2>
+
+      <label>Test Environment</label>
+      <select id="environment">
+        <option>Soil (Compost)</option>
+        <option>Marine Water</option>
+      </select>
+
+      <label>Observed Degradation (months)</label>
+      <input id="months" type="number" value="4" />
+
+      <button onclick="verify()">Verify Biodegradability</button>
+
+      <div id="verification" class="result" style="display:none;"></div>
+    </div>
+
+    <!-- ===== Waste-to-Feedstock ===== -->
+    <div class="card">
+      <h2>🏭 Waste → Feedstock Matching</h2>
+
+      <p>Matched industrial waste streams:</p>
+      <ul>
+        <li>CO₂ flue gas → Algae photobioreactor</li>
+        <li>Wastewater nutrients → Biomass growth</li>
+      </ul>
+
+      <div class="badge">Cost Reduction Enabled</div>
+    </div>
+
+    <!-- ===== Impact Dashboard ===== -->
+    <div class="card">
+      <h2>📊 Impact Dashboard</h2>
+
+      <p>Plastic Replaced</p>
+      <div class="metric" id="plastic">1,200 kg</div>
+
+      <p>CO₂ Captured</p>
+      <div class="metric" id="co2">3,400 kg</div>
+
+      <p>Microplastic Avoided</p>
+      <div class="metric">✔ Verified</div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  BioPolyNet • Research-led prototype for Cambridge-level evaluation<br/>
+  AI outputs are predictive decision-support, not experimental substitutes
+</footer>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+  function predictPolymer() {
+    const algae = Number(document.getElementById("algae").value);
+    const microbe = Number(document.getElementById("microbe").value);
+
+    // Simple explainable model (demo logic)
+    const strength = (algae * 8) + (microbe * 6) + 12;
+    const degradation = Math.max(2, 8 - algae - microbe);
+
+    const output = `
+      <strong>Predicted Polymer Properties</strong><br/>
+      Tensile Strength: <b>${strength.toFixed(1)} MPa</b><br/>
+      Estimated Degradation Time: <b>${degradation} months</b><br/><br/>
+      <em>Prediction based on comparative biological parameters.</em>
+    `;
+
+    const box = document.getElementById("prediction");
+    box.innerHTML = output;
+    box.style.display = "block";
+  }
+
+  function verify() {
+    const env = document.getElementById("environment").value;
+    const months = document.getElementById("months").value;
+
+    const box = document.getElementById("verification");
+    box.innerHTML = `
+      <strong>Status:</strong> Certified Biodegradable<br/>
+      Environment: ${env}<br/>
+      Complete Degradation: ${months} months<br/>
+      <span class="badge">QR-Verifiable Evidence</span>
+    `;
+    box.style.display = "block";
+  }
+</script>
+
+</body>
+</html>
+*/
